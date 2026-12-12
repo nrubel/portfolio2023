@@ -10,6 +10,9 @@ export const profile = {
   // Shown only on the printed / PDF resume. Delete this line to leave it off.
   phone: "+880 1626-065474",
   website: "https://nasiruddin.dev",
+  // Shown in the intro's HUD readout (live local clock + coordinates).
+  timeZone: "Asia/Dhaka",
+  coords: "23.81° N · 90.41° E",
   tagline: "Frontend, mobile & travel-tech engineer.",
   intro:
     "I build booking platforms that sell air tickets straight to travellers: from the Figma file to the React, Flutter and Node.js code running in production.",
@@ -220,6 +223,15 @@ export const interests = [
   "Korean, Telugu & Tamil cinema",
   "Scooter trips with no fixed destination",
 ];
+
+// Last chapter of the scroll-driven intro, after the skill chapters.
+export const voyage = {
+  travel: {
+    eyebrow: "Domain",
+    title: "Made for *travel-tech.*",
+    text: "Booking engines, white-label agency platforms and the apps that sell air tickets straight to travellers.",
+  },
+};
 
 // Short copy for each section heading. The word in *asterisks* is set in the italic gradient serif.
 export const sections = {

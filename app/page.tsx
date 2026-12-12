@@ -1,13 +1,12 @@
-import Starfield from "@/components/Starfield";
+import Cosmos from "@/components/Cosmos";
 import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
+import Voyage from "@/components/Voyage";
 import Section, { Reveal, Rich } from "@/components/Section";
 import Timeline from "@/components/Timeline";
 import CopyButton from "@/components/CopyButton";
 import PrintResume from "@/components/PrintResume";
 import {
   profile,
-  skills,
   experience,
   projects,
   education,
@@ -22,46 +21,11 @@ import {
 export default function Home() {
   return (
     <>
-      <Starfield />
+      <Cosmos />
       <Nav />
-      <Hero />
+      <Voyage />
 
       <main id="main">
-        <Section id="about" index="01" {...sections.about}>
-          <div className="about">
-            <Reveal className="about-text">
-              {profile.summary.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </Reveal>
-            <Reveal delay={0.1} className="stats">
-              {profile.stats.map((s) => (
-                <div key={s.label} className="stat">
-                  <strong>{s.value}</strong>
-                  <span className="mono">{s.label}</span>
-                </div>
-              ))}
-            </Reveal>
-          </div>
-        </Section>
-
-        <Section id="skills" index="02" {...sections.skills}>
-          <Reveal className="grid-cells">
-            {skills.map((g, i) => (
-              <div key={g.group} className="cell">
-                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{g.group}</h3>
-                <p>{g.desc}</p>
-                <ul className="tags">
-                  {g.items.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </Reveal>
-        </Section>
-
         <Section id="experience" index="03" {...sections.experience}>
           <Timeline jobs={experience} />
         </Section>
@@ -80,7 +44,7 @@ export default function Home() {
 
         <section className="sec principle" aria-label="Principle">
           <Reveal className="wrap narrow">
-            <p className="mono eyebrow">Principle</p>
+            <p className="mono eyebrow"><span className="idx">[∞]</span> Principle</p>
             <h2>
               <Rich text={principle.title} />
             </h2>
@@ -91,7 +55,7 @@ export default function Home() {
         <Section id="lab" index="05" {...sections.lab}>
           <div className="cards">
             {projects.map((p) => (
-              <Reveal as="article" key={p.name} className="card">
+              <Reveal as="article" key={p.name} className="card brk">
                 <p className="mono eyebrow">Side project</p>
                 <h3>{p.name}</h3>
                 <p>{p.description}</p>
@@ -107,7 +71,7 @@ export default function Home() {
               </Reveal>
             ))}
             {education.map((e) => (
-              <Reveal as="article" key={e.degree} delay={0.08} className="card">
+              <Reveal as="article" key={e.degree} delay={0.08} className="card brk">
                 <p className="mono eyebrow">Education</p>
                 <h3>{e.degree}</h3>
                 <p>{e.school}</p>
@@ -116,7 +80,7 @@ export default function Home() {
                 </p>
               </Reveal>
             ))}
-            <Reveal as="article" delay={0.16} className="card">
+            <Reveal as="article" delay={0.16} className="card brk">
               <p className="mono eyebrow">Off-duty</p>
               <h3>Interests</h3>
               <ul className="dots">
@@ -130,7 +94,7 @@ export default function Home() {
 
         <Section id="contact" index="06" {...sections.contact}>
           <Reveal className="contact">
-            <div className="rows">
+            <div className="rows brk">
               <div className="row">
                 <span className="mono">Email</span>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>

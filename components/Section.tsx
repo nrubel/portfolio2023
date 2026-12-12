@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Fragment } from "react";
+import Decode from "./Decode";
 
 /** Renders "plain *emphasised*" copy: the starred part becomes an italic gradient serif <em>. */
 export function Rich({ text }: { text: string }) {
@@ -29,7 +30,7 @@ export default function Section({ id, index, eyebrow, title, lead, children }: P
         <Reveal className="head">
           <div>
             <p className="mono eyebrow">
-              <span className="idx">{index}</span> {eyebrow}
+              <span className="idx">[{index}]</span> <Decode text={eyebrow} />
             </p>
             <h2>
               <Rich text={title} />

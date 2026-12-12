@@ -26,7 +26,7 @@ export default function Timeline({ jobs }: { jobs: Job[] }) {
                 <time className="mono">{job.period}</time>
                 {now && <span className="badge mono">Now</span>}
               </div>
-              <article className="ev-body">
+              <article className="ev-body brk">
                 <h3>{job.role}</h3>
                 <p className="company">
                   {job.url ? (

@@ -3,6 +3,7 @@
 import { motion, useScroll, useSpring, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { profile, navItems } from "@/data/resume";
+import SoundToggle from "./SoundToggle";
 
 
 /** Fixed top bar, scroll progress line, and a full-screen numbered section index. */
@@ -12,16 +13,29 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("top");
 
+  // Active section = the last one whose top has passed the middle of the screen.
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    navItems.forEach(([id]) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let id: string = navItems[0][0];
+      for (const [key] of navItems) {
+        const el = document.getElementById(key);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) id = key;
+      }
+      setActive(id);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -46,6 +60,7 @@ export default function Nav() {
         </span>
         <div className="nav-actions">
           <button className="btn small ghost" onClick={() => window.print()}>Save PDF</button>
+          <SoundToggle />
           <button className="btn small" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="index-menu">
             <span className="burger" aria-hidden /> Menu
           </button>
