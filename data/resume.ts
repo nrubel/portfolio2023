@@ -4,7 +4,7 @@ export const profile = {
   name: "Mohammad Nasir Uddin",
   shortName: "Nasir",
   title: "Senior Software Engineer",
-  subtitle: "Frontend · Mobile · Travel-Tech",
+  subtitle: "Frontend · Mobile · Travel-Tech · AI-assisted",
   location: "Dhaka, Bangladesh",
   email: "nasir.rubel99@gmail.com",
   // Shown only on the printed / PDF resume. Delete this line to leave it off.
@@ -13,12 +13,13 @@ export const profile = {
   // Shown in the intro's HUD readout (live local clock + coordinates).
   timeZone: "Asia/Dhaka",
   coords: "23.81° N · 90.41° E",
-  tagline: "Frontend, mobile & travel-tech engineer.",
+  tagline: "Frontend, mobile & travel-tech engineer, building with AI.",
   intro:
-    "I build booking platforms that sell air tickets straight to travellers: from the Figma file to the React, Flutter and Node.js code running in production.",
+    "I build booking platforms that sell air tickets straight to travellers: from the Figma file to the React, Flutter and Node.js code running in production, with AI as my pair programmer.",
   summary: [
     "Senior software engineer with 10+ years of shipping for the web, most of them in travel-tech. I build booking platforms that sell air tickets directly to travellers: white-label React and Next.js frontends, Flutter apps, and the Node.js services behind them.",
     "I like owning a feature from the Figma file to production, leading small frontend teams, and working closely with backend engineers and product planners to deliver on tight schedules. I care about clean, maintainable code, pixel-accurate UI, and learning whatever the next problem needs.",
+    "These days I build and debug alongside AI: GitHub Copilot in the editor, ChatGPT and Claude for planning features, writing code and tracking down bugs. It lets me ship faster, and I still review and test every line that merges.",
   ],
   stats: [
     { value: "10+", label: "Years building" },
@@ -48,6 +49,11 @@ export const skills = [
     desc: "Node.js services, realtime sockets, scrapers and schedulers behind the UI.",
     items: ["Node.js", "Express", "Socket.IO", "MongoDB", "REST & GraphQL APIs", "Puppeteer", "Node-Cron"],
   },
+  {
+    group: "AI-assisted",
+    desc: "AI pair programmers for building features and fixing bugs faster, with every change reviewed and tested by me.",
+    items: ["Claude", "ChatGPT", "GitHub Copilot", "AI pair programming", "AI debugging", "Prompting"],
+  },
 ];
 
 export type Job = {
@@ -73,8 +79,9 @@ export const experience: Job[] = [
       "Develop features end to end across the web platform and the Flutter mobile app.",
       "Write Node.js services and APIs backed by MongoDB that power the booking flow.",
       "Work across the stack with the team to ship and maintain production travel products.",
+      "Build and fix with AI: GitHub Copilot in the editor, ChatGPT and Claude for scaffolding features and tracking down production bugs, with every change reviewed and tested before release.",
     ],
-    stack: ["Node.js", "MongoDB", "Flutter"],
+    stack: ["Node.js", "MongoDB", "Flutter", "GitHub Copilot", "ChatGPT", "Claude"],
   },
   {
     role: "Frontend Developer (Team Lead)",
@@ -175,9 +182,25 @@ export const experience: Job[] = [
   },
 ];
 
-export const projects = [
+export const projects: {
+  name: string;
+  kind: string;
+  description: string;
+  stack: string[];
+  live: string;
+  source?: string;
+}[] = [
+  {
+    name: "i2G Solutions",
+    kind: "AI-assisted build",
+    description:
+      "Website for i2gs.com, a travel-tech company in the UAE and Bangladesh: its booking products, flight API gateway and services. Built with Claude, ChatGPT and Copilot alongside me.",
+    stack: ["Next.js", "React", "Claude", "ChatGPT", "GitHub Copilot"],
+    live: "https://i2gs.com",
+  },
   {
     name: "Word Scrapper",
+    kind: "Side project",
     description:
       "Look up meanings, synonyms and definitions in one place. Serverless functions scrape several dictionary sites with Puppeteer and merge the results.",
     stack: ["TypeScript", "Node.js", "Puppeteer", "Firebase Functions"],
@@ -246,8 +269,8 @@ export const sections = {
 export const process = [
   { step: "Understand", text: "Read the design and the business rule behind it, and ask the awkward questions early." },
   { step: "Plan", text: "Break the feature down with backend and product so everyone agrees on the contract." },
-  { step: "Build", text: "Pixel-accurate UI on clean, typed, reusable components." },
-  { step: "Review", text: "Code review, cross-browser and device checks before anything merges." },
+  { step: "Build", text: "Pixel-accurate UI on clean, typed, reusable components, with AI pair programmers taking the routine work." },
+  { step: "Review", text: "Code review, cross-browser and device checks before anything merges. AI-written code gets the same scrutiny." },
   { step: "Ship & run", text: "Release, watch it in production, and keep improving it." },
 ];
 

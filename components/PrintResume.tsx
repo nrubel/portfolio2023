@@ -30,6 +30,7 @@ export default function PrintResume() {
         { title: "Backend & APIs", text: items("Backend") },
       ],
     },
+    { label: "AI", groups: [{ title: "AI-assisted development", text: items("AI-assisted") }] },
     { label: "CMS", groups: [{ title: "Theming", text: cms }] },
     { label: "Tools", groups: tools.map((t) => ({ title: t.group, text: t.items })) },
   ];
@@ -125,7 +126,8 @@ export default function PrintResume() {
             <div>
               <p>{p.description}</p>
               <p className="pr-meta">
-                Tech: {p.stack.join(", ")} · Live: {host(p.live)} · Source: {host(p.source)}
+                Tech: {p.stack.join(", ")} · Live: {host(p.live)}
+                {p.source && <> · Source: {host(p.source)}</>}
               </p>
             </div>
           </div>

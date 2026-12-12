@@ -28,7 +28,7 @@ const CHORDS: { bass: number; pad: number[] }[] = [
 ];
 const PROGRESSION = [0, 1, 2, 3, 0, 1, 4, 5];
 /** Which chord each intro chapter lands on. */
-const CHAPTER_CHORD = [0, 2, 3, 1, 4, 2, 5];
+const CHAPTER_CHORD = [0, 2, 3, 1, 4, 2, 3, 5];
 const SCALE = [62, 65, 67, 69, 72, 74, 77, 79, 81, 84, 86, 89]; // D minor pentatonic, D4..F6
 
 type Voice = { stop: (t: number) => void };

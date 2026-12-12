@@ -17,14 +17,15 @@ const SKILL_LOOK: Record<string, [ShapeName, string, string]> = {
   Frontend: ["code", C.cyan, C.iris],
   Mobile: ["phone", C.rose, C.iris],
   Backend: ["network", C.iris, C.cyan],
+  "AI-assisted": ["spark", C.cyan, C.rose],
 };
-const FALLBACK: ShapeName[] = ["braces", "code", "phone", "network"];
+const FALLBACK: ShapeName[] = ["braces", "code", "phone", "network", "spark"];
 
 const chapters: Chapter[] = [
   { label: "Intro", shape: "planet", a: C.iris, b: C.cyan },
   { label: "About", shape: "years", a: C.cyan, b: C.iris },
   ...skills.map((g, i): Chapter => {
-    const [shape, a, b] = SKILL_LOOK[g.group] ?? [FALLBACK[i % 4], C.cyan, C.iris];
+    const [shape, a, b] = SKILL_LOOK[g.group] ?? [FALLBACK[i % FALLBACK.length], C.cyan, C.iris];
     return { label: g.group, shape, a, b, tags: g.items };
   }),
   { label: "Travel-tech", shape: "plane", a: C.gold, b: C.rose },
@@ -259,6 +260,8 @@ export default function Voyage() {
       // HUD labels pinned to particles of the current skill chapter, with leader lines.
       const tags = chapters[k].tags ?? [];
       const showLabels = !mobile && tags.length > 0 && labelVis > 0.02;
+      const panel = fades.find((el) => Number(el.dataset.ch) === k);
+      const panelLeft = panel && showLabels ? panel.getBoundingClientRect().left - stage.getBoundingClientRect().left : w;
       labelEls.forEach((el, q) => {
         if (!showLabels || q >= tags.length) {
           el.style.opacity = "0";
@@ -270,8 +273,14 @@ export default function Voyage() {
         const len = Math.hypot(vx, vy) || 1;
         vx /= len;
         vy /= len;
-        const lx = X + vx * 54, ly = Y + vy * 40;
-        const left = vx < 0;
+        let lx = X + vx * 54;
+        const ly = Y + vy * 40;
+        let left = vx < 0;
+        // Never let a label run under the chapter panel: flip it to the other side of its point.
+        if (!left && lx + el.offsetWidth > panelLeft - 16) {
+          left = true;
+          lx = X - Math.abs(vx * 54) - 6;
+        }
         el.style.opacity = labelVis.toFixed(3);
         el.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px) translate(${left ? "-100%" : "0"}, -50%)`;
         ctx.strokeStyle = `rgba(200, 214, 255, ${(0.4 * labelVis).toFixed(3)})`;
@@ -387,7 +396,11 @@ export default function Voyage() {
             <Rich text={sections.about.title} />
           </h2>
           <p>{profile.summary[0]}</p>
-          <p className="muted v-more">{profile.summary[1]}</p>
+          {profile.summary.slice(1).map((t) => (
+            <p key={t} className="muted v-more">
+              {t}
+            </p>
+          ))}
           <div className="reads">
             {profile.stats.map((s) => (
               <div key={s.label}>

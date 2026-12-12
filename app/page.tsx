@@ -56,7 +56,7 @@ export default function Home() {
           <div className="cards">
             {projects.map((p) => (
               <Reveal as="article" key={p.name} className="card brk">
-                <p className="mono eyebrow">Side project</p>
+                <p className="mono eyebrow">{p.kind}</p>
                 <h3>{p.name}</h3>
                 <p>{p.description}</p>
                 <ul className="tags">
@@ -66,7 +66,9 @@ export default function Home() {
                 </ul>
                 <p className="card-links">
                   <a href={p.live} target="_blank" rel="noreferrer" className="arrow">Live <span aria-hidden>↗</span></a>
-                  <a href={p.source} target="_blank" rel="noreferrer" className="arrow">Source <span aria-hidden>↗</span></a>
+                  {p.source && (
+                    <a href={p.source} target="_blank" rel="noreferrer" className="arrow">Source <span aria-hidden>↗</span></a>
+                  )}
                 </p>
               </Reveal>
             ))}

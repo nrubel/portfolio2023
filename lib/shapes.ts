@@ -3,7 +3,7 @@
  * roughly in -1..1 with y pointing down, so particle i always has a partner in the next shape.
  */
 
-export type ShapeName = "planet" | "years" | "braces" | "code" | "phone" | "network" | "plane";
+export type ShapeName = "planet" | "years" | "braces" | "code" | "phone" | "network" | "spark" | "plane";
 
 export type Shape = {
   pts: Float32Array;
@@ -166,6 +166,24 @@ const phone: Draw = (g, S) => {
   g.fillRect(0.44 * S, 0.885 * S, 0.12 * S, S * 0.01);
 };
 
+// Four-point "AI sparkle" star in a 100×100 box.
+const SPARK = "M50 0C53 33 67 47 100 50C67 53 53 67 50 100C47 67 33 53 0 50C33 47 47 33 50 0Z";
+
+/** A large AI sparkle with two smaller companions. */
+const spark: Draw = (g, S) => {
+  const star = (x: number, y: number, size: number) => {
+    g.save();
+    g.translate(x * S, y * S);
+    g.scale((size * S) / 100, (size * S) / 100);
+    g.translate(-50, -50);
+    g.fill(new Path2D(SPARK));
+    g.restore();
+  };
+  star(0.58, 0.52, 0.72);
+  star(0.17, 0.2, 0.26);
+  star(0.14, 0.76, 0.14);
+};
+
 // Top-down airliner in a 100×100 box, nose up.
 const PLANE =
   "M50 4C54 4 55 10 55 17L55 38L93 59L93 66L55 55L55 77L67 87L67 93L50 88L33 93L33 87L45 77L45 55L7 66L7 59L45 38L45 17C45 10 46 4 50 4Z";
@@ -207,6 +225,8 @@ export function buildShape(name: ShapeName, n: number, opts: { years?: string } 
       return { pts: sample(text("</>", mono), n), ...flat };
     case "phone":
       return { pts: sample(phone, n, 0.1), ...flat, sway: 0.42 };
+    case "spark":
+      return { pts: sample(spark, n, 0.12), ...flat, sway: 0.35 };
     case "plane":
       return { pts: sample(plane, n), ...flat, sway: 0.22 };
   }
