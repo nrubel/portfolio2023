@@ -247,6 +247,35 @@ export const interests = [
   "Scooter trips with no fixed destination",
 ];
 
+// Search engines & social previews. Edit these to change how the site appears in Google, Bing, LinkedIn, X, etc.
+export const seo = {
+  // ~50–60 characters: shown as the blue link in search results.
+  title: "Mohammad Nasir Uddin · Senior Software Engineer, Dhaka",
+  // ~150–160 characters: the grey snippet under the link.
+  description:
+    "Mohammad Nasir Uddin, senior software engineer in Dhaka, Bangladesh. 10+ years building travel-tech booking platforms with React, Next.js, Flutter, Node.js and AI.",
+  // Other names people might search for you by.
+  aliases: ["Nasir Uddin", "Md Nasir Uddin", "Nasir Rubel"],
+  keywords: [
+    "Mohammad Nasir Uddin",
+    "Nasir Uddin",
+    "Nasir Uddin software engineer",
+    "senior software engineer Bangladesh",
+    "software engineer Dhaka",
+    "frontend developer Bangladesh",
+    "React developer Bangladesh",
+    "Next.js developer",
+    "Flutter developer Bangladesh",
+    "Node.js developer",
+    "travel-tech engineer",
+    "flight booking engine developer",
+    "white-label travel booking platform",
+    "OTA developer",
+    "AI-assisted software engineer",
+    "bdfare",
+  ],
+};
+
 // Last chapter of the scroll-driven intro, after the skill chapters.
 export const voyage = {
   travel: {
